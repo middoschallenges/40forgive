@@ -92,8 +92,19 @@ var CONFIG = {
   //   they never even reach the network request.
   var pageLoadedAt = Date.now();
   var MIN_FILL_TIME_MS = 1200;
+  // A real person whose browser autofills the form can submit faster than
+  // MIN_FILL_TIME_MS. Instead of silently dropping that, hold the submit and
+  // resend it once the time is up. Returns true when it's holding.
+  function waitIfTooSoon(form){
+    var left = MIN_FILL_TIME_MS - (Date.now() - pageLoadedAt);
+    if(left <= 0) return false;
+    if(!form._mcWaiting){
+      form._mcWaiting = true;
+      setTimeout(function(){ form._mcWaiting = false; if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true })); }, left + 50);
+    }
+    return true;
+  }
   function looksLikeBot(form){
-    if(Date.now() - pageLoadedAt < MIN_FILL_TIME_MS) return true;
     var hp = form.querySelector(".js-hp");
     if(hp && hp.value.trim() !== "") return true;
     return false;
@@ -220,6 +231,7 @@ var CONFIG = {
   document.querySelectorAll("form.mc-signup").forEach(function(form){
     form.addEventListener("submit", function(event){
       event.preventDefault();
+      if(waitIfTooSoon(form)) return; // sends itself once the wait is over
       if(looksLikeBot(form)) return; // silently drop — no spinner, no retry hint
       if(!form.checkValidity()) return;
 
@@ -406,7 +418,7 @@ var CONFIG = {
       e.preventDefault();
       errorEl.hidden = true;
       // Same instant-submit bot filter as the Mailchimp forms above.
-      if(Date.now() - pageLoadedAt < MIN_FILL_TIME_MS) return;
+      if(waitIfTooSoon(form)) return;
       var email = emailInput.value.trim();
       var message = messageInput.value.trim();
       if(!email || !message){
