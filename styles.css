@@ -419,8 +419,9 @@ p{max-width:62ch}
 .wa-mini{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:.95rem;font-weight:700;
   color:var(--wa-dark);text-decoration-color:transparent;transition:text-decoration-color .2s}
 .wa-mini:hover{text-decoration:underline;text-decoration-color:var(--wa-dark)}
-.wa-badge{width:30px;height:30px;flex:none;border-radius:8px;background:var(--wa-dark);display:grid;place-items:center}
-.wa-badge svg{width:18px;height:18px}
+/* Meta's official green WhatsApp glyph file (images/whatsapp-glyph-green.svg, from their logo pack). Meta brand rules:
+   never recolor or redraw it, and never put it inside a square/circle badge (that looks like WhatsApp's own app icon). */
+.wa-mini .wa-ico{width:1.45em;height:1.45em;flex:none;display:block}
 
 /* ============ 3 WAYS TO JOIN ============ */
 .join2{background:linear-gradient(180deg,#FBF5FF,var(--paper))}
@@ -618,8 +619,6 @@ p{max-width:62ch}
   .forty-card .big{font-size:4.2rem}
   .signup-hero{flex-direction:column;padding:8px}
   .wa-mini{font-size:1.2rem;gap:13px;margin-top:28px;margin-bottom:14px;padding:12px 18px}
-  .wa-badge{width:40px;height:40px;border-radius:11px}
-  .wa-badge svg{width:24px;height:24px}
   .hero-art{display:none}
   .dove-mobile{display:block;width:100px;height:auto;margin:16px auto;animation:floatA 5.5s ease-in-out infinite}
   .tiers{grid-template-columns:1fr;max-width:340px}
