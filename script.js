@@ -455,8 +455,10 @@ var CONFIG = {
   // Scroll reveal
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var els = document.querySelectorAll(".reveal");
-  if(reduce || !("IntersectionObserver" in window)){
-    els.forEach(function(e){ e.classList.add("in"); });
+  // Opened straight at a section (e.g. /dedicate -> /#donate): no fade-in, so that part shows right away.
+  var jumped = location.hash.length > 1 && location.hash !== "#top";
+  if(reduce || jumped || !("IntersectionObserver" in window)){
+    els.forEach(function(e){ e.style.transition = "none"; e.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
